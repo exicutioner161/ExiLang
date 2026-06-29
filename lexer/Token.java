@@ -10,6 +10,10 @@ public class Token {
     private static final byte SEMICOLON_TOKEN = 6;
     private static final byte FUNCTION_TOKEN = 7;
     private static final byte EQUALS_TOKEN = 8;
+    private static final byte PLUS_TOKEN = 9;
+    private static final byte MINUS_TOKEN = 10;
+    private static final byte MULTIPLY_TOKEN = 11;
+    private static final byte DIVIDE_TOKEN = 12;
     private byte tokenNum;
     private Integer wholeNum;
     private Double decimalNum;
@@ -34,6 +38,10 @@ public class Token {
         case "let" -> DECLARATION_TOKEN;
         case ";" -> SEMICOLON_TOKEN;
         case "=" -> EQUALS_TOKEN;
+        case "+" -> PLUS_TOKEN;
+        case "-" -> MINUS_TOKEN;
+        case "*" -> MULTIPLY_TOKEN;
+        case "/" -> DIVIDE_TOKEN;
         default -> IDENTIFIER_TOKEN;
         };
     }
@@ -67,6 +75,10 @@ public class Token {
         case STRING_TOKEN -> formatToken("STRING", str);
         case SEMICOLON_TOKEN -> "SEMICOLON";
         case EQUALS_TOKEN -> "EQUALS";
+        case PLUS_TOKEN -> "PLUS";
+        case MINUS_TOKEN -> "MINUS";
+        case MULTIPLY_TOKEN -> "MULTIPLY";
+        case DIVIDE_TOKEN -> "DIVIDE";
         default -> "NULL";
         };
     }
