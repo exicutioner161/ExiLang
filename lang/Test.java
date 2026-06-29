@@ -14,5 +14,6 @@ public class Test {
         System.out.println(new Token("LET") + " " + new Token("x") + " " + new Token("=") + " " + new Token("5") + " "
                 + new Token("+") + " " + new Token(3) + " " + new Token(";"));
         Utils.print(Lexer.tokenizeLine("let x = 5 * 2;"));
+        System.out.println(Utils.nanosToMillis(Utils.time(() -> Lexer.tokenizeLine("let x = 5 * 2;"))) + " ms");
     }
 }
