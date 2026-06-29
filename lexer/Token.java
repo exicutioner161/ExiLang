@@ -46,12 +46,12 @@ public class Token {
         };
     }
 
-    public Token(int wholeNum) {
+    public Token(Integer wholeNum) {
         this.wholeNum = wholeNum;
         this.tokenNum = INTEGER_TOKEN;
     }
 
-    public Token(double decimalNum) {
+    public Token(Double decimalNum) {
         this.decimalNum = decimalNum;
         this.tokenNum = DECIMAL_TOKEN;
     }
