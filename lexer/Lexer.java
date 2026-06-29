@@ -1,9 +1,23 @@
 package lexer;
 
 import exilib.Utils;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.List;
+import java.util.Objects;
 
 public class Lexer {
     private Lexer() {}
+
+    public static List<Token[]> readFile(String fileName) {
+        try {
+            return Files.readAllLines(Paths.get(fileName)).stream().map(Lexer::tokenizeLine).filter(Objects::nonNull)
+                    .toList();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
 
     public static Token[] tokenizeLine(String line) {
         if (line.isEmpty()) {
