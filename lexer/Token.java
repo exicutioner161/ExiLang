@@ -69,7 +69,7 @@ public class Token {
         return switch (tokenNum) {
         case NULL_TOKEN -> "NULL";
         case DECLARATION_TOKEN -> "LET";
-        case IDENTIFIER_TOKEN -> formatToken("IDENTIFER", str);
+        case IDENTIFIER_TOKEN -> formatToken("IDENTIFIER", str);
         case INTEGER_TOKEN -> formatToken("INTEGER", wholeNum);
         case DECIMAL_TOKEN -> formatToken("DECIMAL", decimalNum);
         case STRING_TOKEN -> formatToken("STRING", str);
