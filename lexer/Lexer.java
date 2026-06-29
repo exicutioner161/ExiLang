@@ -26,16 +26,16 @@ public class Lexer {
     }
 
     /**
-     * Tokenizes a line.
+     * Tokenizes a expression.
      *
-     * @param line the line of text
+     * @param expression the expression to tokenize
      * @return an array of tokens
      */
-    public static Token[] tokenizeExpression(String line) {
-        if (line.isEmpty()) {
+    public static Token[] tokenizeExpression(String expression) {
+        if (expression.isEmpty()) {
             return null;
         }
-        var parts = line.trim().split(" ");
+        var parts = expression.trim().split(" ");
         var len = parts.length;
         parts[len - 1] = parts[len - 1].substring(0, parts[len - 1].length() - 1);
         var tokens = new Token[len + 1];
