@@ -1,19 +1,19 @@
 package lexer;
 
 public class Token {
-    private static final byte NULL_TOKEN = 0;
-    private static final byte DECLARATION_TOKEN = 1;
-    private static final byte IDENTIFIER_TOKEN = 2;
-    private static final byte INTEGER_TOKEN = 3;
-    private static final byte DECIMAL_TOKEN = 4;
-    private static final byte STRING_TOKEN = 5;
-    private static final byte SEMICOLON_TOKEN = 6;
-    private static final byte FUNCTION_TOKEN = 7;
-    private static final byte EQUALS_TOKEN = 8;
-    private static final byte PLUS_TOKEN = 9;
-    private static final byte MINUS_TOKEN = 10;
-    private static final byte MULTIPLY_TOKEN = 11;
-    private static final byte DIVIDE_TOKEN = 12;
+    public static final byte NULL_TOKEN = 0;
+    public static final byte DECLARATION_TOKEN = 1;
+    public static final byte IDENTIFIER_TOKEN = 2;
+    public static final byte INTEGER_TOKEN = 3;
+    public static final byte DECIMAL_TOKEN = 4;
+    public static final byte STRING_TOKEN = 5;
+    public static final byte SEMICOLON_TOKEN = 6;
+    public static final byte FUNCTION_TOKEN = 7;
+    public static final byte EQUALS_TOKEN = 8;
+    public static final byte PLUS_TOKEN = 9;
+    public static final byte MINUS_TOKEN = 10;
+    public static final byte MULTIPLY_TOKEN = 11;
+    public static final byte DIVIDE_TOKEN = 12;
     private byte tokenNum;
     private Integer wholeNum;
     private Double decimalNum;
