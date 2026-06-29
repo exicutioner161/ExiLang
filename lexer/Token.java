@@ -30,7 +30,7 @@ public class Token {
             this.tokenNum = STRING_TOKEN;
             return;
         }
-        if (str.charAt(str.length() - 2) == ')') {
+        if (str.charAt(str.length() - 3) == '(' && str.charAt(str.length() - 2) == ')') {
             this.tokenNum = FUNCTION_TOKEN;
             return;
         }
