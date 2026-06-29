@@ -9,6 +9,7 @@ public class Token {
     private static final byte STRING_TOKEN = 5;
     private static final byte SEMICOLON_TOKEN = 6;
     private static final byte FUNCTION_TOKEN = 7;
+    private static final byte EQUALS_TOKEN = 8;
     private byte tokenNum;
     private Integer wholeNum;
     private Double decimalNum;
@@ -32,6 +33,7 @@ public class Token {
         this.tokenNum = switch (str) {
         case "let" -> DECLARATION_TOKEN;
         case ";" -> SEMICOLON_TOKEN;
+        case "=" -> EQUALS_TOKEN;
         default -> IDENTIFIER_TOKEN;
         };
     }
@@ -64,6 +66,7 @@ public class Token {
         case DECIMAL_TOKEN -> formatToken("DECIMAL", decimalNum);
         case STRING_TOKEN -> formatToken("STRING", str);
         case SEMICOLON_TOKEN -> "SEMICOLON";
+        case EQUALS_TOKEN -> "EQUALS";
         default -> "NULL";
         };
     }
