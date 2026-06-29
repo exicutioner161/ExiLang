@@ -16,13 +16,43 @@ public class Lexer {
      * @param fileName the path to the file to read
      * @return a list of token arrays, one per line
      */
+    @SuppressWarnings("CallToPrintStackTrace")
     public static List<Token[]> readFile(String fileName) {
         try {
-            return Files.readAllLines(Paths.get(fileName)).stream().map(Lexer::tokenizeExpression)
-                    .filter(Objects::nonNull).toList();
+            return Files.readAllLines(Paths.get(fileName)).stream().map(Lexer::tokenize).filter(Objects::nonNull)
+                    .toList();
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            e.printStackTrace();
+            return null;
         }
+    }
+
+    public static Token[] tokenize(String line) {
+        if (!line.contains(";")) {
+            throw new IllegalArgumentException("Missing semicolon!");
+        }
+        if (line.indexOf(";") == line.lastIndexOf(";")) {
+            var ln = line.substring(0, line.length() - 1);
+            return tokenizeExpression(ln);
+        }
+        var parts = line.trim().split(";");
+        var tokenLists = new Token[parts.length][];
+        int totalTokens = 0;
+        for (int i = 0; i < parts.length; i++) {
+            tokenLists[i] = tokenizeExpression(parts[i]);
+            if (tokenLists[i] != null) {
+                totalTokens += tokenLists[i].length;
+            }
+        }
+        var tokens = new Token[totalTokens];
+        int index = 0;
+        for (var tokenList : tokenLists) {
+            if (tokenList != null) {
+                System.arraycopy(tokenList, 0, tokens, index, tokenList.length);
+                index += tokenList.length;
+            }
+        }
+        return tokens;
     }
 
     /**
@@ -37,11 +67,8 @@ public class Lexer {
         }
         var parts = expression.trim().split(" ");
         var len = parts.length;
-        parts[len - 1] = parts[len - 1].substring(0, parts[len - 1].length() - 1);
         var tokens = new Token[len + 1];
-        int i;
-        int lastTokenIndex = len;
-        for (i = 0; i < lastTokenIndex; i++) {
+        for (int i = 0; i < len; i++) {
             if (Utils.isInt(parts[i])) {
                 tokens[i] = new Token(Integer.valueOf(parts[i]));
             } else if (Utils.isDouble(parts[i])) {
@@ -50,7 +77,7 @@ public class Lexer {
                 tokens[i] = new Token(parts[i]);
             }
         }
-        tokens[lastTokenIndex] = new Token(";");
+        tokens[len] = new Token(";");
         return tokens;
     }
 }
