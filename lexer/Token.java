@@ -61,7 +61,7 @@ public class Token {
         case DECLARATION_TOKEN -> "LET";
         case IDENTIFIER_TOKEN -> formatToken("IDENTIFER", str);
         case INTEGER_TOKEN -> formatToken("INTEGER", wholeNum);
-        case DECIMAL_TOKEN -> formatToken("DECIMAL", str);
+        case DECIMAL_TOKEN -> formatToken("DECIMAL", decimalNum);
         case STRING_TOKEN -> formatToken("STRING", str);
         case SEMICOLON_TOKEN -> "SEMICOLON";
         default -> "NULL";
