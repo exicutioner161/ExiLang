@@ -18,8 +18,8 @@ public class Lexer {
      */
     public static List<Token[]> readFile(String fileName) {
         try {
-            return Files.readAllLines(Paths.get(fileName)).stream().map(Lexer::tokenizeLine).filter(Objects::nonNull)
-                    .toList();
+            return Files.readAllLines(Paths.get(fileName)).stream().map(Lexer::tokenizeExpression)
+                    .filter(Objects::nonNull).toList();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -31,7 +31,7 @@ public class Lexer {
      * @param line the line of text
      * @return an array of tokens
      */
-    public static Token[] tokenizeLine(String line) {
+    public static Token[] tokenizeExpression(String line) {
         if (line.isEmpty()) {
             return null;
         }
