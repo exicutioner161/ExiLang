@@ -10,6 +10,12 @@ import java.util.Objects;
 public class Lexer {
     private Lexer() {}
 
+    /**
+     * Reads a file and tokenizes each line.
+     *
+     * @param fileName the path to the file to read
+     * @return a list of token arrays, one per line
+     */
     public static List<Token[]> readFile(String fileName) {
         try {
             return Files.readAllLines(Paths.get(fileName)).stream().map(Lexer::tokenizeLine).filter(Objects::nonNull)
@@ -19,6 +25,12 @@ public class Lexer {
         }
     }
 
+    /**
+     * Tokenizes a line.
+     *
+     * @param line the line of text
+     * @return an array of tokens
+     */
     public static Token[] tokenizeLine(String line) {
         if (line.isEmpty()) {
             return null;
